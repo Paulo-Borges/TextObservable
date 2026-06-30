@@ -1,0 +1,31 @@
+<div class="p-9"> 
+    <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="border-b border-amber-200">
+        <th class="pb-3 pr-9 font-bold">Id</th>
+        <th class="pb-3 pr-9 font-bold">Nome</th>
+        <th class="pb-3 pr-9 font-bold">Email</th>
+        <th class="pb-3 pr-9 font-bold">Ações</th>
+        <th class="pb-3 pr-9 font-bold">Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for(membro of membros$ | async; track membro.id) {
+      <tr class="border-b border-amber-200">
+          <td class="py-3 pr-9">{{ membro.id}}</td>
+          <td class="py-3 pr-9">{{membro.nome}}</td>
+          <td class="py-3 pr-9">{{membro.email}}</td>
+          <td class="py-3 pr-9 text-blue-500 cursor-pointer" (click)="preencherCampos(membro)">alterar</td>
+          <td class="py-3 pr-9 text-red-500 cursor-pointer" (click)="remover(membro.id)">Remover</td>
+        </tr>
+        
+        
+      } @empty {
+        <tr>
+          <td colspan="4" class="py-3 text-center text-gray-500">Nenhum membro encontrado.</td>
+        </tr>
+      }
+      </tbody>
+  </table>
+</div>

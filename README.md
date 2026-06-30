@@ -1,59 +1,132 @@
-# TextObservable
+# 👥 Cadastro de Membros — Angular CRUD
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
+Aplicação simples em **Angular** para cadastro, listagem, edição e remoção de membros, consumindo uma API REST local. Projeto desenvolvido para fins de estudo, utilizando *standalone components*, `HttpClient`, `Observable` com `async pipe` e estilização com **Tailwind CSS**.
 
-## Development server
+## 📋 Funcionalidades
 
-To start a local development server, run:
+- ✅ Listar membros cadastrados
+- ✅ Cadastrar novo membro (nome e email)
+- ✅ Editar membro existente
+- ✅ Remover membro
+- ✅ Formulário reativo com `ngModel`
+
+## 🚀 Tecnologias utilizadas
+
+
+- [Angular](https://angular.dev/) (Standalone Components)
+- [RxJS](https://rxjs.dev/) (`Observable`, `AsyncPipe`)
+- [Angular HttpClient](https://angular.dev/guide/http)
+- [Tailwind CSS](https://tailwindcss.com/)
+- TypeScript
+
+## 📁 Estrutura do projeto
+
+```
+src/
+├── app/
+│   ├── models/
+│   │   └── membro.model.ts      # Tipos Membro e MembroCadastrar
+│   ├── services/
+│   │   └── membro.service.ts    # Serviço de comunicação com a API
+│   ├── app.ts                   # Componente principal (lógica)
+│   ├── app.html                 # Template principal
+│   ├── app.css                  # Estilos do componente
+│   ├── app.config.ts            # Configuração da aplicação (providers)
+│   └── app.routes.ts            # Rotas da aplicação
+└── environments/
+    └── environment.ts           # URL base da API
+```
+
+## 🔌 API
+
+A aplicação consome uma API REST fake/local definida em `environment.ts`:
+
+```ts
+export const environment = {
+  api: 'http://localhost:3000',
+};
+```
+
+### Endpoints utilizados
+
+| Método | Rota             | Descrição                  |
+|--------|-------------------|------------------------------|
+| GET    | `/membro`         | Lista todos os membros       |
+| POST   | `/membro`         | Cadastra um novo membro      |
+| PUT    | `/membro/:id`     | Atualiza um membro existente |
+| DELETE | `/membro/:id`     | Remove um membro             |
+
+### Modelo de dados
+
+```ts
+export type Membro = {
+  id: string,
+  nome: string,
+  email: string
+}
+
+export type MembroCadastrar = Omit<Membro, "id">;
+```
+
+## ⚙️ Pré-requisitos
+
+- [Node.js](https://nodejs.org/) (v18 ou superior recomendado)
+- [Angular CLI](https://angular.dev/tools/cli) instalado globalmente
+- Um servidor de API rodando em `http://localhost:3000` (por exemplo, [json-server](https://github.com/typicode/json-server))
+
+## 📦 Instalação
+
+```bash
+# Clone o repositório
+git clone https://github.com/seu-usuario/seu-repositorio.git
+
+# Acesse a pasta do projeto
+cd seu-repositorio
+
+# Instale as dependências
+npm install
+```
+
+## ▶️ Rodando o projeto
+
+### 1. Suba a API fake (json-server)
+
+Crie um arquivo `db.json` na raiz com o conteúdo da coleção de membros e rode:
+
+```bash
+npx json-server --watch db.json --port 3000
+```
+
+### 2. Rode a aplicação Angular
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Acesse em [http://localhost:4200](http://localhost:4200).
 
-## Code scaffolding
+## 🗃️ Exemplo de `db.json`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```json
+{
+  "membro": [
+    { "id": "1", "nome": "Borges", "email": "borges@email.com" },
+    { "id": "2", "nome": "Julia", "email": "julia@gmail.com" },
+    { "id": "3", "nome": "Paulo", "email": "paulo@email.com" }
+  ]
+}
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🤝 Contribuindo
 
-```bash
-ng generate --help
-```
+Contribuições são bem-vindas! Sinta-se à vontade para abrir uma *issue* ou enviar um *pull request*.
 
-## Building
+1. Faça um fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
+3. Commit suas alterações (`git commit -m 'Adiciona nova feature'`)
+4. Push para a branch (`git push origin feature/nova-feature`)
+5. Abra um Pull Request
 
-To build the project run:
+## 📄 Licença
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.

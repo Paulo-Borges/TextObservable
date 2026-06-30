@@ -1,0 +1,29 @@
+{
+  "membro": [
+    {
+      "id": "1",
+      "nome": "Borges",
+      "email": "borges@email.com"
+    },
+    {
+      "id": "2",
+      "nome": "julia",
+      "email": "julia@gmail.com"
+    },
+    {
+      "id": "4",
+      "nome": "Ingryd",
+      "email": "ingryd@gmail.com"
+    },
+    {
+      "id": "5",
+      "nome": "Beth",
+      "email": "beth@email.com"
+    },
+    {
+      "id": "6",
+      "nome": "Heloisa",
+      "email": "heloisa@gmail.com"
+    }
+  ]
+}
