@@ -19,16 +19,8 @@ export class Table {
 
   }
 
-  //  //form
-  // id: string = '';
-  // nome = '';
-  // email = '';
-
   preencherCampos(membro: Membro) {
-    // this.id = membro.id;
-    // this.nome = membro.nome;
-    // this.email = membro.email;
-
+  
     this.membroService.membroSelecionado.set(membro)
   }
 

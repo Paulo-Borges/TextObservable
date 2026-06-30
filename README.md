@@ -1,6 +1,6 @@
-# 👥 Cadastro de Membros — Angular CRUD
+# 👥 Gerenciamento de Membros — Angular CRUD
 
-Aplicação simples em **Angular** para cadastro, listagem, edição e remoção de membros, consumindo uma API REST local. Projeto desenvolvido para fins de estudo, utilizando *standalone components*, `HttpClient`, `Observable` com `async pipe` e estilização com **Tailwind CSS**.
+Uma aplicação SPA (Single Page Application) responsiva e intuitiva para o gerenciamento de membros, construída com Angular 19 . Projeto desenvolvido para fins de estudo, utilizando *standalone components*, `HttpClient`, `Observable` com `async pipe` e estilização com **Tailwind CSS**.
 
 ## 📋 Funcionalidades
 
@@ -17,6 +17,7 @@ Aplicação simples em **Angular** para cadastro, listagem, edição e remoção
 - [RxJS](https://rxjs.dev/) (`Observable`, `AsyncPipe`)
 - [Angular HttpClient](https://angular.dev/guide/http)
 - [Tailwind CSS](https://tailwindcss.com/)
+- JSON Server (Fake API): Simulação de um backend REST completo para persistência dos dados.
 - TypeScript
 
 ## 📁 Estrutura do projeto
@@ -78,10 +79,10 @@ export type MembroCadastrar = Omit<Membro, "id">;
 
 ```bash
 # Clone o repositório
-git clone https://github.com/seu-usuario/seu-repositorio.git
+git clone https://github.com/Paulo-Borges/TextObservable.git
 
 # Acesse a pasta do projeto
-cd seu-repositorio
+cd textObservable
 
 # Instale as dependências
 npm install
